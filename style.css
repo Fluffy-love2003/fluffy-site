@@ -6,7 +6,12 @@ body {
   place-items: center;
   background: linear-gradient(135deg, #0f172a, #1e293b);
   color: #f8fafc;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
 /* Карточка по центру */
@@ -37,4 +42,40 @@ p {
   font-size: 1.125rem;
   line-height: 1.6;
   color: #cbd5e1;
+}
+/* Раздел «О себе» */
+.about {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+}
+
+.about h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #f8fafc;
+}
+
+.about p {
+  font-size: 0.98rem;
+  color: #cbd5e1;
+}
+
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
 }
