@@ -7,24 +7,108 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="card">
-      <h1 id="title">Fluffy</h1>
-      <p id="text">all about me</p>
+    <!-- Экран входа для автозапуска музыки по клику -->
+    <div id="enter-overlay" class="enter-overlay">
+      <button id="enter-btn" class="enter-btn" type="button">
+        click to enter
+      </button>
+    </div>
 
-      <section id="about" class="about" aria-label="О себе">
-        <h2>О себе</h2>
-        <p>
-          Привет! Я учусь делать сайты с нуля: уже разобрался с HTML, CSS,
-          JavaScript и выложил свой первый проект в сеть.
+    <!-- Фоновая гифка и затемнение -->
+    <div class="bg"></div>
+    <div class="overlay"></div>
+
+    <!-- Кнопка звука в левом верхнем углу -->
+    <button
+      id="sound-btn"
+      class="sound-btn"
+      type="button"
+      aria-label="Включить звук"
+      title="Музыка"
+    >
+      🔇
+    </button>
+    <audio id="bg-music" src="music.mp3" preload="auto" loop></audio>
+
+    <!-- Падающие частицы -->
+    <canvas id="particles"></canvas>
+
+    <!-- Боковая панель соцсетей -->
+    <nav class="socials" aria-label="Соцсети">
+      <a
+        href="https://github.com/Fluffy-love2003"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub"
+        >GH</a
+      >
+      <a
+        href="https://t.me/@lyubitel2003"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Telegram"
+        >TG</a
+      >
+      <a
+        href="https://discord.com/458582505252061184"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Discord"
+        >DS</a
+      >
+      <a
+        href="https://steamcommunity.com/id/https://steamcommunity.com/id/id568789734/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Steam"
+        >ST</a
+      >
+      <a
+        href="https://www.tiktok.com/@ТВОЙ_НИК"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="TikTok"
+        >TT</a
+      >
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="profile">
+      <h1 class="nickname">Fluffy</h1>
+
+      <section class="status-card">
+        <img
+          src="avatar.png"
+          alt="Fluffy"
+          class="avatar"
+          onerror="this.style.display = 'none'"
+        />
+
+        <div class="status-info">
+          <div class="status-top">
+            <span class="status-name">Fluffy</span>
+            <span class="badge">DEV</span>
+          </div>
+          <p class="status-text">Drawing · Design · Coding ✨</p>
+        </div>
+
+        <p class="about-text">
+          Hi! I'm a young furry femboy who is into drawing and design, and I'm
+          currently learning programming.
         </p>
-        <ul class="tags">
-          <li>HTML &amp; CSS</li>
-          <li>JavaScript</li>
-          <li>Учусь новому</li>
+
+        <ul class="bio-list">
+          <li><span>Age:</span> 23</li>
+          <li><span>Orientation:</span> Pansexual</li>
+          <li><span>Fursona:</span> Bunny / Rabbit</li>
+          <li><span>Role:</span> Bottom / Submissive</li>
         </ul>
       </section>
 
-      <button id="magic-btn" class="btn">Нажми на меня</button>
+      <div class="views">
+        <span>👁</span>
+        <span id="view-count">1</span>
+      </div>
     </main>
 
     <script src="app.js"></script>
