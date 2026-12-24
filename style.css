@@ -281,3 +281,16 @@ body {
     transform: translateY(-4px);
   }
 }
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px; /* поставь 50%, если хочешь круглый аватар */
+  object-fit: cover;
+  flex-shrink: 0;
+}
