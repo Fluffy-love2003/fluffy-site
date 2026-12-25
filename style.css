@@ -1,286 +1,83 @@
-/* Базовые настройки всей страницы */
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
+html,
 body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start; /* прижимаем контент к верху */
-  padding-top: 40px; /* отступ от самого верха экрана */
-  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
   font-family:
     system-ui,
     -apple-system,
-    "Segoe UI",
+    Segoe UI,
     Roboto,
     sans-serif;
-  color: #ffffff;
-  background-color: #0b1120;
+  color: #f3f4f6;
+  background: #1b1820;
+  overflow-x: hidden;
 }
 
-/* Основной контейнер под заголовком */
-.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 0 20px 40px;
-  width: 100%;
-  max-width: 480px;
-  text-align: center;
-}
-
-/* Крупная надпись Fluffy в самом верху */
-.nickname {
-  font-size: clamp(2.8rem, 7vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  margin-bottom: 10px;
-  text-shadow:
-    0 0 24px rgba(255, 255, 255, 0.7),
-    0 0 48px rgba(56, 189, 248, 0.55);
-}
-
-/* Карточка со статусом и информацией о себе */
-.status-card {
-  display: flex;
-  flex-direction: column; /* ставим аватарку/заголовок сверху, текст ниже */
-  align-items: center;
-  gap: 14px;
-  padding: 26px 24px;
-  width: 100%;
-  min-height: 160px;
-  border-radius: 22px;
-  background: rgba(15, 23, 42, 0.48);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  text-align: center;
-}
-
-.about-text {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #e2e8f0;
-}
-
-/* Фон на весь экран */
-/* Фон-гифка на весь экран */
 .bg {
   position: fixed;
   inset: 0;
-  background: url("bg.gif") center / cover no-repeat;
-  filter: brightness(0.65);
-  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
 }
 
-.overlay {
+.bg-overlay {
   position: fixed;
   inset: 0;
-  background: radial-gradient(
-    circle at center,
-    rgba(15, 23, 42, 0.15),
-    rgba(2, 6, 23, 0.75)
-  );
-  z-index: -2;
+  background: rgba(18, 15, 24, 0.55);
+  z-index: 1;
 }
 
-#particles {
+.audio-btn {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Кнопка звука */
-.sound-btn {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    background 0.2s;
-}
-
-.sound-btn:hover {
-  background: rgba(30, 41, 59, 0.7);
-  transform: scale(1.06);
-}
-
-/* Центральный блок */
-.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  padding: 24px;
-  text-align: center;
-}
-
-.nickname {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-shadow:
-    0 0 20px rgba(255, 255, 255, 0.65),
-    0 0 40px rgba(56, 189, 248, 0.5);
-}
-
-/* Карточка со статусом (эффект стекла) */
-.status-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 22px 24px; /* было 12px 18px — станет объёмнее */
-  min-height: 120px; /* задаёт высоту карточки */
-  width: 100%;
-  min-width: 280px;
-  max-width: 380px;
-  border-radius: 20px;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  text-align: left;
-}
-
-.avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(56, 189, 248, 0.7);
-}
-
-.status-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.status-name {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  color: #bae6fd;
-}
-
-.status-text {
-  margin-top: 3px;
-  font-size: 0.88rem;
-  color: #cbd5e1;
-}
-
-/* Иконки соцсетей */
-/* Иконки соцсетей сбоку (вертикально сверху вниз) */
-.socials {
-  position: fixed;
-  right: 24px; /* отступ от правого края (замени на left: 24px, если нужно слева) */
-  top: 50%; /* выравниваем по вертикали по центру экрана */
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column; /* выстраиваем иконки сверху вниз */
-  gap: 12px;
+  top: 18px;
+  left: 18px;
   z-index: 10;
-}
-
-.socials a {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(28, 28, 36, 0.78);
   color: #fff;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+  cursor: pointer;
+  font-size: 18px;
+  backdrop-filter: blur(8px);
 }
 
-.socials a:hover {
-  transform: translateX(-4px); /* лёгкий сдвиг влево при наведении */
-  background: rgba(56, 189, 248, 0.28);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
-}
-
-/* Счётчик */
-.views {
-  margin-top: 4px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.75);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.bio-list {
-  list-style: none;
-  width: 100%;
-  margin-top: 4px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 44px 20px 64px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  text-align: left;
-  font-size: 0.92rem;
-  color: #f1f5f9;
+  align-items: center;
 }
 
-.bio-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+.site-title {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
 }
 
-.bio-list span {
-  color: rgba(186, 230, 253, 0.85);
-  font-weight: 600;
+.card {
+  width: min(460px, 92vw);
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(34, 33, 43, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
 }
-@media (max-width: 650px) {
-  .socials {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 8px;
-  }
 
-  .socials a:hover {
-    transform: translateY(-4px);
-  }
-}
 .profile-header {
   display: flex;
   align-items: center;
@@ -290,11 +87,137 @@ body {
 .avatar {
   width: 64px;
   height: 64px;
-  border-radius: 14px; /* поставь 50%, если хочешь круглый аватар */
+  border-radius: 14px;
   object-fit: cover;
   flex-shrink: 0;
 }
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.bio {
+  margin: 16px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(243, 244, 246, 0.92);
+}
+
+.stats {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.stat-row dt {
+  opacity: 0.72;
+}
+
+.stat-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.views {
+  margin-top: 14px;
+  font-size: 13px;
+  opacity: 0.82;
+}
+
+/* Блок VRChat */
+.vrc-card {
+  width: min(460px, 92vw);
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(24, 24, 30, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+}
+
+.vrc-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vrc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6b7280;
+}
+
+.vrc-dot[data-state="online"] {
+  background: #22c55e;
+}
+
+.vrc-dot[data-state="join"] {
+  background: #38bdf8;
+}
+
+.vrc-badge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vrc-world {
+  margin: 6px 0 2px;
+  font-size: 13px;
+}
+
+.vrc-updated {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+/* Боковые соцсети одинакового размера */
 .socials {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -303,8 +226,23 @@ body {
 .socials a {
   width: 52px;
   height: 52px;
+  padding: 0;
   border-radius: 14px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  background: rgba(34, 33, 43, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.socials a:hover {
+  transform: translateX(-3px);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .socials a img,
@@ -317,8 +255,22 @@ body {
 }
 
 .icon-x {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   padding: 8px;
-  box-sizing: border-box;
   object-fit: contain;
+}
+
+@media (max-width: 650px) {
+  .socials {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .socials a:hover {
+    transform: translateY(-3px);
+  }
 }

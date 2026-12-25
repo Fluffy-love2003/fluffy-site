@@ -4,85 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fluffy</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=6" />
   </head>
   <body>
-    <!-- Экран входа для автозапуска музыки по клику -->
-
     <!-- Фоновая гифка и затемнение -->
-    <div class="bg"></div>
-    <div class="overlay"></div>
+    <div class="bg" style="background-image: url(&quot;bg.gif?v=1&quot;)"></div>
+    <div class="bg-overlay"></div>
 
-    <!-- Кнопка звука в левом верхнем углу -->
+    <!-- Кнопка звука (если у тебя есть music.mp3) -->
     <button
-      id="sound-btn"
-      class="sound-btn"
+      id="audio-btn"
+      class="audio-btn"
       type="button"
-      aria-label="Включить звук"
-      title="Музыка"
+      aria-label="Включить или выключить звук"
+      title="Звук"
     >
-      🔇
+      🔊
     </button>
-    <audio id="bg-music" src="music.mp3" preload="auto" loop></audio>
+    <audio id="bg-audio" src="music.mp3?v=1" loop preload="metadata"></audio>
 
-    <!-- Падающие частицы -->
-    <canvas id="particles"></canvas>
+    <main class="page">
+      <h1 class="site-title">Fluffy</h1>
 
-    <!-- Боковая панель соцсетей -->
-    <nav class="socials" aria-label="Соцсети">
-      <a
-        href="https://github.com/Fluffy-love2003"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="GitHub"
-      >
-        <img src="icon-gh.png?v=1" alt="GitHub" class="social-icon" />
-      </a>
-      <a
-        href="https://t.me/lyubitel2003"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Telegram"
-      >
-        <img src="icon-tg.png?v=1" alt="Telegram" class="social-icon" />
-      </a>
-      <a
-        href="https://discord.com/users/458582505252061184"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Discord"
-      >
-        <img src="icon-ds.png?v=1" alt="Discord" class="social-icon" />
-      </a>
-      <a
-        href="https://steamcommunity.com/id/id568789734/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Steam"
-      >
-        <img src="icon-st.png?v=1" alt="Steam" class="social-icon" />
-      </a>
-      <a
-        href="https://x.com/Fluffy219177482"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Twitter / X"
-      >
-        <img src="icon-x.png?v=1" alt="Twitter / X" class="social-icon" />
-      </a>
-    </nav>
-    <!-- Основной контент -->
-    <main class="profile">
-      <h1 class="nickname">Fluffy</h1>
-
-      <section class="status-card">
-        <img
-          src="avatar.png"
-          alt="Fluffy"
-          class="avatar"
-          onerror="this.style.display = 'none'"
-        />
-
+      <section class="card" aria-label="Профиль Fluffy">
         <div class="profile-header">
           <img src="avatar.jpg?v=1" alt="Аватар Fluffy" class="avatar" />
           <div class="profile-meta">
@@ -94,25 +38,95 @@
           </div>
         </div>
 
-        <p class="about-text">
+        <p class="bio">
           Hi! I'm a young furry femboy who is into drawing and design, and I'm
           currently learning programming.
         </p>
 
-        <ul class="bio-list">
-          <li><span>Age:</span> 23</li>
-          <li><span>Orientation:</span> Pansexual</li>
-          <li><span>Fursona:</span> Bunny / Rabbit</li>
-          <li><span>Role:</span> Bottom / Submissive</li>
-        </ul>
+        <dl class="stats">
+          <div class="stat-row">
+            <dt>Age:</dt>
+            <dd>23</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Orientation:</dt>
+            <dd>Pansexual</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Fursona:</dt>
+            <dd>Bunny / Rabbit</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Role:</dt>
+            <dd>Bottom / Submissive</dd>
+          </div>
+        </dl>
       </section>
 
-      <div class="views">
-        <span>👁</span>
-        <span id="view-count">1</span>
+      <div class="views" aria-label="Просмотры">
+        <span id="views-count">49</span>
       </div>
+
+      <!-- Блок статуса VRChat под карточкой -->
+      <section class="vrc-card" aria-label="VRChat status">
+        <div class="vrc-top">
+          <span class="vrc-dot" id="vrc-dot" data-state="offline"></span>
+          <span class="vrc-title">VRChat</span>
+          <span class="vrc-badge" id="vrc-state">Offline</span>
+        </div>
+        <p class="vrc-world" id="vrc-world">Мир: не в сети</p>
+        <p class="vrc-updated" id="vrc-updated">Обновлено: вручную</p>
+      </section>
+
+      <!-- Боковая панель соцсетей -->
+      <nav class="socials" aria-label="Соцсети">
+        <a
+          href="https://github.com/Fluffy-love2003"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub"
+        >
+          <img src="icon-gh.png?v=1" alt="GitHub" class="social-icon" />
+        </a>
+        <a
+          href="https://t.me/lyubitel2003"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram"
+        >
+          <img src="icon-tg.png?v=1" alt="Telegram" class="social-icon" />
+        </a>
+        <a
+          href="https://discord.com/users/458582505252061184"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Discord"
+        >
+          <img src="icon-ds.png?v=1" alt="Discord" class="social-icon" />
+        </a>
+        <a
+          href="https://steamcommunity.com/id/id568789734/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Steam"
+        >
+          <img src="icon-st.png?v=1" alt="Steam" class="social-icon" />
+        </a>
+        <a
+          href="https://x.com/Fluffy219177482"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Twitter / X"
+        >
+          <img
+            src="icon-x.png?v=1"
+            alt="Twitter / X"
+            class="social-icon icon-x"
+          />
+        </a>
+      </nav>
     </main>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

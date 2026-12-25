@@ -1,6 +1,6 @@
 {
-    "world":  "Offline",
-    "stateLabel":  "Offline",
-    "updated":  "15:40",
-    "state":  "offline"
+  "state": "online",
+  "stateLabel": "In VR",
+  "world": "VRChat",
+  "updated": "прямо сейчас"
 }
